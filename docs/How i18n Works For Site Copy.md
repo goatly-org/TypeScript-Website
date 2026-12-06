@@ -33,9 +33,9 @@ This is [React Intl](https://www.npmjs.com/package/react-intl).
 
 There are a few parts which lead up to having an `i("x")`. Let's go in order:
 
-- A site page which can be internationalized must be wrapped in an [`Intl` component](https://github.com/microsoft/TypeScript-website/blob/v2/packages/typescriptlang-org/src/components/Intl.tsx#L7)
+- A site page which can be internationalized must be wrapped in an [`Intl` component](https://github.com/microsoft/TypeScript-website/blob/v2/packages/typescriptlang-org/src/components/Intl.tsx)
 
-  This sets up the language copy based in the locale, it uses a dynamic require to [the `copy/`](https://github.com/microsoft/TypeScript-website/blob/v2/packages/typescriptlang-org/src/copy/) folder + the locale + `.ts`. This sets up the outer context.
+  This sets up the language copy based in the locale: it picks `<locale>/<locale>.ts` from [the `copy/`](https://github.com/microsoft/TypeScript-website/blob/v2/packages/typescriptlang-org/src/copy/) folder, falling back to `en/en.ts`. The copy of every locale is imported with Vite's [`import.meta.glob`](https://vite.dev/guide/features#glob-import) (goatly, which builds the site, does not support `require()` with a computed path). This sets up the outer context.
 
   In the site, we have this as the `default export` for i18n'd pages
 

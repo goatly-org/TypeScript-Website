@@ -20,8 +20,8 @@ module.exports = {
   siteMetadata: {
     siteUrl: `https://www.typescriptlang.org/`,
   },
-  // What `flags: { DEV_SSR: false }` was for Gatsby: `gatsby develop` renders pages in the browser only.
-  devSSR: false,
+  // As Gatsby did: the site's stylesheet goes into every page's <head> (goatly links it by default)
+  inlineCss: true,
   // SCSS files are compiled by Vite with the `sass` package, TS/TSX by oxc: no plugins needed.
   // Gatsby's graphqlTypegen is gone with Gatsby: src/__generated__/gatsby-types.d.ts is no longer
   // regenerated (see its header).

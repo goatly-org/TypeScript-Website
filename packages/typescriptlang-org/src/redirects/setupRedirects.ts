@@ -44,6 +44,8 @@ export const setupRedirects = (
         redirectInBrowser: true,
         fromPath: from,
         toPath: to,
+        // Gatsby's default; goatly's createRedirect matches the case unless told otherwise
+        ignoreCase: true,
       })
     })
   }

@@ -57,6 +57,9 @@ typings/
 # gatsby files
 .cache/
 public
+# goatly's temp copies of gatsby-config.js and gatsby-node.js while it imports them: a killed
+# build or a query worker stopped while starting can leave one behind (the next run removes it)
+*.goatly-*.mjs
 
 # Mac files
 .DS_Store
