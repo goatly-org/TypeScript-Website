@@ -4,6 +4,9 @@ import { indexCopy } from "../../copy/en/index2"
 import { createInternational } from "../../lib/createInternational"
 import { useIntl } from "react-intl"
 import { EditorExamples } from "./EditorExamples"
+import playLight from "../../assets/index/play-light.png"
+import codeLight from "../../assets/index/code-light.png"
+import handbookImage from "../../assets/index/handbook.jpg"
 
 const Row = (props: { children: any, className?: string }) => <div className={[props.className, "row"].join(" ")}>{props.children}</div>
 const Col = (props: { children: any, className?: string }) => <div className={[props.className, "col1"].join(" ")}>{props.children}</div>
@@ -64,7 +67,7 @@ export const AboveTheFold = () => {
       <h2>Get Started With TypeScript</h2>
       <Row>
         <Col className="call-to-action">
-          <img src={require("../../assets/index/play-light.png").default} width="100%" role="none"  />
+          <img src={playLight} width="100%" role="none"  />
           <FluidButton
             title={i("index_2_cta_play")}
             subtitle={i("index_2_cta_play_subtitle")}
@@ -87,7 +90,7 @@ export const AboveTheFold = () => {
         </Col>
 
         <Col className="call-to-action">
-          <img src={require("../../assets/index/code-light.png").default} width="100%" role="none"  />
+          <img src={codeLight} width="100%" role="none"  />
           <FluidButton
             title={i("index_2_cta_download")}
             subtitle={i("index_2_cta_download_subtitle")}
@@ -109,7 +112,7 @@ export const AboveTheFold = () => {
       <Row>
         <Col className="call-to-action flex-column">
           <div className="handbook-preview">
-            <img src={require("../../assets/index/handbook.jpg").default} width={"100%"} />
+            <img src={handbookImage} width={"100%"} />
           </div>
           <div className="inline-buttons">
             <a className='flat-button' href="/docs/handbook/intro.html">Web</a>

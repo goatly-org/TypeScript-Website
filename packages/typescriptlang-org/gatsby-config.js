@@ -1,12 +1,14 @@
-require("./scripts/ensureDepsAreBuilt")
-
 const ts = require("typescript")
 
 module.exports = {
   siteMetadata: {
     siteUrl: `https://www.typescriptlang.org/`,
   },
+  // What `flags: { DEV_SSR: false }` was for Gatsby: `gatsby develop` renders pages in the browser only.
+  devSSR: false,
   // SCSS files are compiled by Vite with the `sass` package, TS/TSX by oxc: no plugins needed.
+  // Gatsby's graphqlTypegen is gone with Gatsby: src/__generated__/gatsby-types.d.ts is no longer
+  // regenerated (see its header).
   plugins: [
     // PWA metadata
     {

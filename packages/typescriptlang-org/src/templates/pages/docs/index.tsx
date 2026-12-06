@@ -17,6 +17,10 @@ import { Link } from "gatsby"
 import "../css/documentation.scss"
 import "../../documentation.scss"
 import { SidebarNavItem } from "../../../lib/documentationNavigationUtils";
+import cfaSheet from "../../../../static/images/cheatsheets/TypeScript Control Flow Analysis.png";
+import classesSheet from "../../../../static/images/cheatsheets/TypeScript Classes.png";
+import interfacesSheet from "../../../../static/images/cheatsheets/TypeScript Interfaces.png";
+import typesSheet from "../../../../static/images/cheatsheets/TypeScript Types.png";
 
 type Props = {
   pageContext: any;
@@ -35,22 +39,22 @@ const Index: React.FC<Props> = (props) => {
       {
         id: "1",
         title: i("cht_cfa"),
-        permalink: require("../../../../static/images/cheatsheets/TypeScript Control Flow Analysis.png").default
+        permalink: cfaSheet
       },
       {
         id: "2",
         title: i("cht_classes"),
-        permalink: require("../../../../static/images/cheatsheets/TypeScript Classes.png").default
+        permalink: classesSheet
       },
       {
         id: "3",
         title: i("cht_interfaces"),
-        permalink: require("../../../../static/images/cheatsheets/TypeScript Interfaces.png").default
+        permalink: interfacesSheet
       },
       {
         id: "4",
         title: i("cht_types"),
-        permalink: require("../../../../static/images/cheatsheets/TypeScript Types.png").default
+        permalink: typesSheet
       },
       {
         id: "5",

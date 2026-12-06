@@ -11,3 +11,14 @@ interface ImportMeta {
     }
   ): Record<string, T>
 }
+
+// Importing an image gives its URL: Vite emits the file with a hashed name (or inlines a small one
+// as a data URI). https://vite.dev/guide/assets#importing-asset-as-url
+declare module "*.png" {
+  const url: string
+  export default url
+}
+declare module "*.jpg" {
+  const url: string
+  export default url
+}

@@ -4,25 +4,30 @@ const chalk = require("chalk")
 
 const code = str => chalk.bold.greenBright(str)
 
-const nodeModsPath = join(__dirname, "..", "..", "..", "node_modules")
-if (!fs.existsSync(nodeModsPath)) {
-  throw new Error(`Please run ${code("pnpm install")}`)
-}
+/**
+ * Checks that the site's local dependencies are built and that src/lib/release-info.json exists.
+ * Returns false after printing what to run when they are not (scripts/preflight.js).
+ */
+module.exports = function ensureDepsAreBuilt() {
+  const nodeModsPath = join(__dirname, "..", "..", "..", "node_modules")
+  if (!fs.existsSync(nodeModsPath)) {
+    throw new Error(`Please run ${code("pnpm install")}`)
+  }
 
-const pkgsRoot = join(__dirname, "..", "..")
-const twoslashDist = join(pkgsRoot, "ts-twoslasher", "dist")
-const vfsDist = join(pkgsRoot, "typescript-vfs", "dist")
+  const pkgsRoot = join(__dirname, "..", "..")
+  const twoslashDist = join(pkgsRoot, "ts-twoslasher", "dist")
+  const vfsDist = join(pkgsRoot, "typescript-vfs", "dist")
 
-for (const distDir of [twoslashDist, vfsDist]) {
-  if (!fs.existsSync(distDir)) {
-    const readline = require("readline")
-    const blank = "\n".repeat(process.stdout.rows)
-    console.log(blank)
-    readline.cursorTo(process.stdout, 0, 0)
-    readline.clearScreenDown(process.stdout)
+  for (const distDir of [twoslashDist, vfsDist]) {
+    if (!fs.existsSync(distDir)) {
+      const readline = require("readline")
+      const blank = "\n".repeat(process.stdout.rows)
+      console.log(blank)
+      readline.cursorTo(process.stdout, 0, 0)
+      readline.clearScreenDown(process.stdout)
 
-    // prettier-ignore
-    console.log(`
+      // prettier-ignore
+      console.log(`
 
 ${chalk.bgBlueBright.white("    ")}
 ${chalk.bgBlueBright.white.bold("  ts")}
@@ -37,26 +42,29 @@ ${chalk.bgBlueBright.white.bold("  ts")}
   
   Finally re-run ${code("pnpm start")}.
   `)
-    process.exit(0)
+      return false
+    }
   }
-}
 
-const releaseInfo = join(
-  pkgsRoot,
-  "typescriptlang-org",
-  "src",
-  "lib",
-  "release-info.json"
-)
+  const releaseInfo = join(
+    pkgsRoot,
+    "typescriptlang-org",
+    "src",
+    "lib",
+    "release-info.json"
+  )
 
-if (!fs.existsSync(releaseInfo)) {
-  // prettier-ignore
-  console.log(`
+  if (!fs.existsSync(releaseInfo)) {
+    // prettier-ignore
+    console.log(`
 Please run:
 
 > ${chalk.bgBlueBright.white.bold("pnpm run --filter=typescriptlang-org update-versions")}
 
 Then re-run the command.`
-  )
-  process.exit(0)
+    )
+    return false
+  }
+
+  return true
 }

@@ -57,6 +57,9 @@ typings/
 # gatsby files
 .cache/
 public
+# goatly's bundled copies of gatsby-config.js, gatsby-node.js... while it loads them (an exit or a
+# crash at that moment leaves one behind)
+*.goatly-*.mjs
 
 # Mac files
 .DS_Store

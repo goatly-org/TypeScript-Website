@@ -9,6 +9,7 @@ import meetups from "../../../../community-meta/generated/meetups.json"
 
 import "./css/community.scss"
 import { comCopy } from "../../copy/en/community"
+import tsconfEuLogo from "../../assets/community/conferences/tsconf-eu-2020-logo.png"
 
 // The URL of each meetup's logo, by path (meetups.json names the file)
 const meetupLogos = import.meta.glob<string>("../../assets/community/meetup-logos/*", { eager: true, import: "default" })
@@ -21,8 +22,8 @@ const conferences =
       url: "https://tsconf.eu",
       date: "March 31st, 2020",
       country: "Austria",
-      logo: require("../../assets/community/conferences/tsconf-eu-2020-logo.png"),
-      headline: require("../../assets/community/conferences/tsconf-eu-2020-logo.png"),
+      logo: tsconfEuLogo,
+      headline: tsconfEuLogo,
       bio: "TSConf:EU 2020 is the first conference for the TypeScript community. Join us for an unforgettable day in the heart of Europe!",
     }
   ]

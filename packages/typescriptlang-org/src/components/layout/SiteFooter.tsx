@@ -5,6 +5,7 @@ import "./SiteFooter.scss"
 import { createIntlLink } from "../IntlLink"
 import { whenEscape } from "../../lib/whenEscape"
 import { Customize } from "./SiteFooter-Customize"
+import microsoftLogo from "../../assets/microsoft-logo.png"
 
 export type Props = {
   lang: string
@@ -282,7 +283,7 @@ export const SiteFooter = (props: Props) => {
               id="microsoft-logo"
               width={92}
               height={19}
-              src={require("../../assets/microsoft-logo.png").default}
+              src={microsoftLogo}
               alt="Microsoft Logo"
             />
           </a>

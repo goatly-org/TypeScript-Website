@@ -5,6 +5,7 @@ import { withPrefix, graphql } from "gatsby"
 import "./dev.scss"
 import { Intl } from "../../components/Intl"
 import { DevNav } from "../../components/devNav"
+import pluginPreview from "../../assets/playground-plugin-preview.png"
 
 type Props = {}
 
@@ -27,7 +28,7 @@ const Index: React.FC<Props> = (props) => {
             </div>
 
             <div className="fivehundred" style={{ borderLeft: "1px solid gray" }}>
-              <img src={require("../../assets/playground-plugin-preview.png").default} width="100%" alt="Screenshot of the playground showing the plugins tab" />
+              <img src={pluginPreview} width="100%" alt="Screenshot of the playground showing the plugins tab" />
             </div>
           </div>
 

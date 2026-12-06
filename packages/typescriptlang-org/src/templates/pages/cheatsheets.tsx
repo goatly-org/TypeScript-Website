@@ -7,6 +7,10 @@ import { cheatCopy } from "../../copy/en/cheatsheets"
 import { createInternational } from "../../lib/createInternational";
 
 import "./css/cheatsheets.scss"
+import cfaSheet from "../../../static/images/cheatsheets/TypeScript Control Flow Analysis.png"
+import interfacesSheet from "../../../static/images/cheatsheets/TypeScript Interfaces.png"
+import typesSheet from "../../../static/images/cheatsheets/TypeScript Types.png"
+import classesSheet from "../../../static/images/cheatsheets/TypeScript Classes.png"
 
 type Props = {
   pageContext: any
@@ -32,21 +36,21 @@ const Index: React.FC<Props> = (props) => {
      </div>
 
      <div className="sheet-container">
-        <a className="sheet cs-1" href={require("../../../static/images/cheatsheets/TypeScript Control Flow Analysis.png").default} title={i("cht_cfa") + " " + i("cht_layout_title")}>
-            <img src={require("../../../static/images/cheatsheets/TypeScript Control Flow Analysis.png").default} alt="Control Flow Analysis Cheat Sheet" />
+        <a className="sheet cs-1" href={cfaSheet} title={i("cht_cfa") + " " + i("cht_layout_title")}>
+            <img src={cfaSheet} alt="Control Flow Analysis Cheat Sheet" />
             <div className="description">{i("cht_cfa")}</div>
         </a>
-        <a className="sheet cs-2" href={require("../../../static/images/cheatsheets/TypeScript Interfaces.png").default} title={i("cht_interfaces") + " " + i("cht_layout_title")}>
-            <img src={require("../../../static/images/cheatsheets/TypeScript Interfaces.png").default} alt="Interfaces Cheat Sheet" />
+        <a className="sheet cs-2" href={interfacesSheet} title={i("cht_interfaces") + " " + i("cht_layout_title")}>
+            <img src={interfacesSheet} alt="Interfaces Cheat Sheet" />
             <div className="description">{i("cht_interfaces")}</div>
 
         </a>
-        <a className="sheet cs-3" href={require("../../../static/images/cheatsheets/TypeScript Types.png").default} title={i("cht_types") + " " + i("cht_layout_title")}>
-            <img src={require("../../../static/images/cheatsheets/TypeScript Types.png").default} alt="Types Cheat Sheet" />
+        <a className="sheet cs-3" href={typesSheet} title={i("cht_types") + " " + i("cht_layout_title")}>
+            <img src={typesSheet} alt="Types Cheat Sheet" />
             <div className="description">{i("cht_types")}</div>
         </a>
-        <a className="sheet cs-4" href={require("../../../static/images/cheatsheets/TypeScript Classes.png").default} title={i("cht_classes") + " " + i("cht_layout_title")}>
-            <img src={require("../../../static/images/cheatsheets/TypeScript Classes.png").default} alt="Classes Cheat Sheet" />
+        <a className="sheet cs-4" href={classesSheet} title={i("cht_classes") + " " + i("cht_layout_title")}>
+            <img src={classesSheet} alt="Classes Cheat Sheet" />
             <div className="description">{i("cht_classes")}</div>
         </a>
 
