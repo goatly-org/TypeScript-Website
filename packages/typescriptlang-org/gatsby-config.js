@@ -16,29 +16,16 @@ require("./scripts/ensureDepsAreBuilt")
 
 const ts = require("typescript");
 
-// https://github.com/gatsbyjs/gatsby/issues/1457
-require("ts-node").register({ files: true })
-const { join } = require("path")
-
 module.exports = {
   siteMetadata: {
     siteUrl: `https://www.typescriptlang.org/`,
   },
-  flags: {
-    DEV_SSR: false,
-  },
-  // Creates TS types for queries during `gatsby develop`
-  graphqlTypegen: {
-    typesOutputPath: "src/__generated__/gatsby-types.d.ts",
-  },
+  // What `flags: { DEV_SSR: false }` was for Gatsby: `gatsby develop` renders pages in the browser only.
+  devSSR: false,
+  // SCSS files are compiled by Vite with the `sass` package, TS/TSX by oxc: no plugins needed.
+  // Gatsby's graphqlTypegen is gone with Gatsby: src/__generated__/gatsby-types.d.ts is no longer
+  // regenerated (see its header).
   plugins: [
-    // SCSS provides inheritance for CSS and which pays the price for the dep
-    {
-      resolve: `gatsby-plugin-sass`,
-      options: {
-        implementation: require("sass"),
-      },
-    },
     // PWA metadata
     {
       resolve: `gatsby-plugin-manifest`,
@@ -52,9 +39,6 @@ module.exports = {
         icon: `static/icons/ts-logo-512.png`,
       },
     },
-
-    // Support ts/tsx files in src
-    "gatsby-plugin-typescript",
     // SEO
     {
       resolve: `gatsby-plugin-sitemap`,

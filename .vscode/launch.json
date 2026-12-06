@@ -9,11 +9,11 @@
       "type": "pwa-node"
     },
     {
-      "name": "Gatsby develop",
+      "name": "Site develop (goatly)",
       "type": "node",
       "request": "launch",
       "protocol": "inspector",
-      "program": "${workspaceRoot}/node_modules/gatsby/dist/bin/gatsby.js",
+      "program": "${workspaceFolder}/packages/typescriptlang-org/node_modules/gatsby/bin/goatly.js",
       "args": ["develop"],
       "cwd": "${workspaceFolder}/packages/typescriptlang-org",
       "stopOnEntry": false,
@@ -21,11 +21,11 @@
       "sourceMaps": true
     },
     {
-      "name": "Gatsby build",
+      "name": "Site build (goatly)",
       "type": "node",
       "request": "launch",
       "protocol": "inspector",
-      "program": "${workspaceRoot}/node_modules/gatsby/dist/bin/gatsby.js",
+      "program": "${workspaceFolder}/packages/typescriptlang-org/node_modules/gatsby/bin/goatly.js",
       "args": ["build"],
       "cwd": "${workspaceFolder}/packages/typescriptlang-org",
       "stopOnEntry": false,

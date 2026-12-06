@@ -5,7 +5,7 @@
 
 ### Getting Started
 
-This repo uses pnpm workspaces with node 24+, and [watchman](https://facebook.github.io/watchman/docs/install.html). (Windows users can install [watchman via chocolatey](https://chocolatey.org/packages/watchman))
+This repo uses pnpm workspaces with node 24.11.1+, and [watchman](https://facebook.github.io/watchman/docs/install.html). (Windows users can install [watchman via chocolatey](https://chocolatey.org/packages/watchman))
 
 With those set up, clone this repo and run `pnpm install`.
 
@@ -77,7 +77,7 @@ If you are making a change to a published package but are not affecting publishe
 
 ## TypeScriptLang-Org
 
-The main website for TypeScript, a Gatsby website which is statically deployed. You can run it via:
+The main website for TypeScript, a Gatsby website built with [goatly](https://github.com/goatly-org/goatly) (a Gatsby-compatible static site generator on Vite) and statically deployed. You can run it via:
 
 ```sh
 pnpm start
