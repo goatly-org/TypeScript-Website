@@ -3,7 +3,8 @@
   "exclude": ["./src/components/index/twoslash/**.*"],
   "compilerOptions": {
     "target": "esnext",
-    "module": "commonjs",
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "lib": ["dom", "es2017"],
     "strict": true,
     "esModuleInterop": true,

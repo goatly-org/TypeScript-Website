@@ -10,6 +10,9 @@ import meetups from "../../../../community-meta/generated/meetups.json"
 import "./css/community.scss"
 import { comCopy } from "../../copy/en/community"
 
+// The URL of each meetup's logo, by path (meetups.json names the file)
+const meetupLogos = import.meta.glob<string>("../../assets/community/meetup-logos/*", { eager: true, import: "default" })
+
 const conferences =
   [
     {
@@ -186,7 +189,7 @@ export const Comm: React.FC<Props> = props => {
           <div className="callouts">
             {meetups.map(({ meetup }, index) => (
               <Col className="callout" key={index}>
-                <img src={require("../../assets/community/meetup-logos/" + meetup.image).default} className="icon img-square" alt={"logo of " + meetup.title} />
+                <img src={meetupLogos[`../../assets/community/meetup-logos/${meetup.image}`]} className="icon img-square" alt={"logo of " + meetup.title} />
                 <div>
                   <p className="community-callout-headline">{meetup.title}</p>
                   <div className="text">{meetup.country}<br />

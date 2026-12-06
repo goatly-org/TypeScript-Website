@@ -1,0 +1,26 @@
+diff --git a/dist/runtime/link.js b/dist/runtime/link.js
+index 95f1435b72504a73659c1d2fd240d0930b698a35..8895c4b6829a754212570c424128fe866c237211 100644
+--- a/dist/runtime/link.js
++++ b/dist/runtime/link.js
+@@ -59,9 +59,21 @@ function withPrefix(path, prefix = getGlobalBasePrefix()) {
+ function withAssetPrefix(path) {
+ 	return withPrefix(path, getGlobalPathPrefix());
+ }
++// TypeScript-Website patch: like Gatsby (gatsby-page-utils' applyTrailingSlashOption), links to
++// paths of files keep their name. goatly 0.3.0 renders <Link to="/docs/intro.html"> as /docs/intro.html/
++const FILE_SUFFIXES = [
++	".html",
++	".json",
++	".js",
++	".map",
++	".txt",
++	".xml",
++	".pdf"
++];
+ function applyTrailingSlashOption(input, option = "always") {
+ 	if (input === "/") return input;
+ 	const hasTrailingSlash = input.endsWith("/");
++	if (FILE_SUFFIXES.some((suffix) => input.endsWith(suffix))) return input;
+ 	if (option === "always") return hasTrailingSlash ? input : `${input}/`;
+ 	if (option === "never") return hasTrailingSlash ? input.slice(0, -1) : input;
+ 	return input;

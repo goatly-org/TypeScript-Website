@@ -77,7 +77,7 @@ If you are making a change to a published package but are not affecting publishe
 
 ## TypeScriptLang-Org
 
-The main website for TypeScript, a Gatsby website which is statically deployed. You can run it via:
+The main website for TypeScript, a Gatsby website built with [goatly](https://github.com/goatly-org/goatly) (a Gatsby-compatible static site generator on Vite) and statically deployed. You can run it via:
 
 ```sh
 pnpm start

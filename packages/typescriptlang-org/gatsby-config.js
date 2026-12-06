@@ -1,44 +1,13 @@
-if (process.env.BOOTSTRAPPING) {
-  const chalk = require("chalk")
-  const readline = require("readline")
-  const blank = "\n".repeat(process.stdout.rows)
-  console.log(blank)
-  readline.cursorTo(process.stdout, 0, 0)
-  readline.clearScreenDown(process.stdout)
-
-  // prettier-ignore
-  console.log(`
-  Bootstrapped. You can now run the site with ${chalk.greenBright.bold("pnpm start")}.`)
-  process.exit(0)
-}
-
 require("./scripts/ensureDepsAreBuilt")
 
-const ts = require("typescript");
-
-// https://github.com/gatsbyjs/gatsby/issues/1457
-require("ts-node").register({ files: true })
-const { join } = require("path")
+const ts = require("typescript")
 
 module.exports = {
   siteMetadata: {
     siteUrl: `https://www.typescriptlang.org/`,
   },
-  flags: {
-    DEV_SSR: false,
-  },
-  // Creates TS types for queries during `gatsby develop`
-  graphqlTypegen: {
-    typesOutputPath: "src/__generated__/gatsby-types.d.ts",
-  },
+  // SCSS files are compiled by Vite with the `sass` package, TS/TSX by oxc: no plugins needed.
   plugins: [
-    // SCSS provides inheritance for CSS and which pays the price for the dep
-    {
-      resolve: `gatsby-plugin-sass`,
-      options: {
-        implementation: require("sass"),
-      },
-    },
     // PWA metadata
     {
       resolve: `gatsby-plugin-manifest`,
@@ -52,9 +21,6 @@ module.exports = {
         icon: `static/icons/ts-logo-512.png`,
       },
     },
-
-    // Support ts/tsx files in src
-    "gatsby-plugin-typescript",
     // SEO
     {
       resolve: `gatsby-plugin-sitemap`,

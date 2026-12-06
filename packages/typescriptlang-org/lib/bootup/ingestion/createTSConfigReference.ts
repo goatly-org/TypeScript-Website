@@ -2,12 +2,13 @@ const path = require(`path`)
 const fs = require(`fs`)
 const { green } = require("chalk")
 
-import { read as readMarkdownFile } from "gray-matter"
+// gray-matter is CommonJS: Node can only import its default export from ESM
+import matter from "gray-matter"
 import { NodePluginArgs, CreatePagesArgs } from "gatsby"
 import { addPathToSite } from "../pathsOnSiteTracker"
 import { isMultiLingual } from "./languageFilter"
-import remark = require("remark")
-import remarkHTML = require("remark-html")
+import remark from "remark"
+import remarkHTML from "remark-html"
 
 const parseMarkdown = (md: string) =>
   remark().use(remarkHTML).processSync(md).toString()
@@ -56,7 +57,7 @@ export const createTSConfigReference = async (
     // prettier-ignore
     const enIntro = path.join( __dirname, "..", "..", "..", "..", "tsconfig-reference", "copy", "en", "intro.md")
     const introPath = fs.existsSync(localeIntro) ? localeIntro : enIntro
-    const intro = readMarkdownFile(introPath)
+    const intro = matter.read(introPath)
     const introHTML = parseMarkdown(intro.content)
 
     if (lang.length !== 2) return
