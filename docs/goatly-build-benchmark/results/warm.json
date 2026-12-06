@@ -1,0 +1,119 @@
+{
+  "scenario": "warm",
+  "env": {
+    "node": "v24.23.0",
+    "node_options": {
+      "gatsby": "--use-openssl-ca --max-old-space-size=4096",
+      "goatly": "--use-openssl-ca"
+    },
+    "node_default_heap_limit_mb": 2240,
+    "cpus": 4,
+    "memory_mb": 13674,
+    "gatsby": "gatsby@5.16.1",
+    "gatsby_commit": "bfee36f",
+    "goatly": "goatly@0.3.0",
+    "goatly_commit": "f5557a1"
+  },
+  "results": [
+    {
+      "tool": "gatsby",
+      "run": 1,
+      "exit": 0,
+      "wall_s": 14.64,
+      "cpu_s": 39.6,
+      "peak_rss_mb": 3138,
+      "peak_pss_mb": 2822,
+      "pages": 947
+    },
+    {
+      "tool": "goatly",
+      "run": 1,
+      "exit": 0,
+      "wall_s": 4.28,
+      "cpu_s": 7.1,
+      "peak_rss_mb": 1207,
+      "peak_pss_mb": 1077,
+      "pages": 947
+    },
+    {
+      "tool": "goatly",
+      "run": 2,
+      "exit": 0,
+      "wall_s": 4.16,
+      "cpu_s": 6.7,
+      "peak_rss_mb": 1161,
+      "peak_pss_mb": 477,
+      "pages": 947
+    },
+    {
+      "tool": "gatsby",
+      "run": 2,
+      "exit": 0,
+      "wall_s": 14.71,
+      "cpu_s": 39.7,
+      "peak_rss_mb": 3088,
+      "peak_pss_mb": 2752,
+      "pages": 947
+    },
+    {
+      "tool": "gatsby",
+      "run": 3,
+      "exit": 0,
+      "wall_s": 12.92,
+      "cpu_s": 35.1,
+      "peak_rss_mb": 3142,
+      "peak_pss_mb": 2667,
+      "pages": 947
+    },
+    {
+      "tool": "goatly",
+      "run": 3,
+      "exit": 0,
+      "wall_s": 3.69,
+      "cpu_s": 5.9,
+      "peak_rss_mb": 1237,
+      "peak_pss_mb": 530,
+      "pages": 947
+    },
+    {
+      "tool": "goatly",
+      "run": 4,
+      "exit": 0,
+      "wall_s": 3.94,
+      "cpu_s": 6.1,
+      "peak_rss_mb": 1223,
+      "peak_pss_mb": 510,
+      "pages": 947
+    },
+    {
+      "tool": "gatsby",
+      "run": 4,
+      "exit": 0,
+      "wall_s": 13.45,
+      "cpu_s": 36.6,
+      "peak_rss_mb": 3025,
+      "peak_pss_mb": 2475,
+      "pages": 947
+    },
+    {
+      "tool": "gatsby",
+      "run": 5,
+      "exit": 0,
+      "wall_s": 13.95,
+      "cpu_s": 38.6,
+      "peak_rss_mb": 3055,
+      "peak_pss_mb": 2845,
+      "pages": 947
+    },
+    {
+      "tool": "goatly",
+      "run": 5,
+      "exit": 0,
+      "wall_s": 4.21,
+      "cpu_s": 6.9,
+      "peak_rss_mb": 1206,
+      "peak_pss_mb": 1073,
+      "pages": 947
+    }
+  ]
+}

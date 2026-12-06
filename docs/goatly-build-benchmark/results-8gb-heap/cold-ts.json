@@ -1,0 +1,105 @@
+{
+  "scenario": "cold-ts",
+  "results": [
+    {
+      "tool": "gatsby",
+      "run": 1,
+      "exit": 0,
+      "wall_s": 86.49,
+      "cpu_s": 191.6,
+      "peak_pss_mb": 4616,
+      "peak_rss_mb": 4954,
+      "html_files": 948
+    },
+    {
+      "tool": "goatly",
+      "run": 1,
+      "exit": 0,
+      "wall_s": 37.97,
+      "cpu_s": 87.1,
+      "peak_pss_mb": 2250,
+      "peak_rss_mb": 2258,
+      "html_files": 947
+    },
+    {
+      "tool": "goatly",
+      "run": 2,
+      "exit": 0,
+      "wall_s": 37.1,
+      "cpu_s": 83.9,
+      "peak_pss_mb": 2234,
+      "peak_rss_mb": 2242,
+      "html_files": 947
+    },
+    {
+      "tool": "gatsby",
+      "run": 2,
+      "exit": 0,
+      "wall_s": 85.72,
+      "cpu_s": 188.2,
+      "peak_pss_mb": 4558,
+      "peak_rss_mb": 4839,
+      "html_files": 948
+    },
+    {
+      "tool": "gatsby",
+      "run": 3,
+      "exit": 0,
+      "wall_s": 81.74,
+      "cpu_s": 180.7,
+      "peak_pss_mb": 4618,
+      "peak_rss_mb": 4914,
+      "html_files": 948
+    },
+    {
+      "tool": "goatly",
+      "run": 3,
+      "exit": 0,
+      "wall_s": 37.94,
+      "cpu_s": 86.6,
+      "peak_pss_mb": 2222,
+      "peak_rss_mb": 2231,
+      "html_files": 947
+    },
+    {
+      "tool": "goatly",
+      "run": 4,
+      "exit": 0,
+      "wall_s": 37.12,
+      "cpu_s": 85.5,
+      "peak_pss_mb": 2317,
+      "peak_rss_mb": 2325,
+      "html_files": 947
+    },
+    {
+      "tool": "gatsby",
+      "run": 4,
+      "exit": 0,
+      "wall_s": 81.98,
+      "cpu_s": 182.4,
+      "peak_pss_mb": 4680,
+      "peak_rss_mb": 4969,
+      "html_files": 948
+    },
+    {
+      "tool": "gatsby",
+      "run": 5,
+      "exit": 0,
+      "wall_s": 83.87,
+      "cpu_s": 180.9,
+      "peak_pss_mb": 4755,
+      "peak_rss_mb": 5039,
+      "html_files": 948
+    },
+    {
+      "tool": "goatly",
+      "run": 5,
+      "exit": 0,
+      "wall_s": 37.06,
+      "cpu_s": 82.2,
+      "peak_pss_mb": 2261,
+      "peak_rss_mb": 2269,
+      "html_files": 947
+    }
+  ]
+}
